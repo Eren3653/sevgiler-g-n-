@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melike'ye Özel 14 Şubat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* ... (CSS kodunun geri kalanı aynı kalıyor, sadece .gallery ve resim stilleri ekleniyor) ... */
+        :root {
+            --pink: #ff69b4;
+            --dark-bg: #0a0a0b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-bg);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Şifre Ekranı */
+        #login-screen {
+            position: fixed;
+            z-index: 100;
+            background: var(--dark-bg);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .login-box {
+            text-align: center;
+            padding: 20px;
+            border: 1px solid var(--pink);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.2);
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--pink);
+            color: white;
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            outline: none;
+            margin: 20px 0;
+        }
+
+        button {
+            background: var(--pink);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        /* Ana İçerik */
+        #main-content {
+            display: none;
+            text-align: center;
+            max-width: 90%;
+            z-index: 10;
+            overflow-y: auto; /* Uzun içerik için kaydırma */
+            max-height: 90vh;
+            padding: 20px;
+        }
+
+        .header-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--pink);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+
+        .sub-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .message {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeIn 3s ease;
+            margin-bottom: 30px;
+        }
+
+        /* Fotoğraf Galerisi - YENİ EKLENDİ */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .gallery img {
+            max-width: 250px; /* Mobilde daha iyi görünmesi için ayarlandı */
+            max-height: 350px;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+            border: 2px solid var(--pink);
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Yıldızlar ve Arkaplan (Aynı kalıyor) */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 0 0 10px 2px white;
+            animation: shoot 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 0; width: 0; }
+            10% { opacity: 1; width: 100px; }
+            20% { transform: translateX(500px) translateY(500px) rotate(-45deg); opacity: 0; width: 0; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error { color: #ff4d4d; font-size: 0.8rem; margin-top: 5px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+    <div class="shooting-star" style="top: 10%; left: 80%; animation-delay: 1s;"></div>
+    <div class="shooting-star" style="top: 30%; left: 90%; animation-delay: 5s;"></div>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2 style="color: var(--pink); font-family: 'Dancing Script';">Kalbinin Şifresi?</h2>
+            <input type="password" id="passwordInput" placeholder="Şifreyi Gir..." onkeypress="handleKey(event)">
+            <br>
+            <button onclick="checkPassword()">Giriş Yap</button>
+            <p id="errorMsg" class="error">Yanlış şifre! (İpucu: Takımının kuruluş yılı?)</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="header-text">Melike'ye Özel</div>
+        <div class="sub-header">Bir Kayan Yıldız Dileği</div>
+        
+        <div class="gallery">
+            <img src="image_1.png" alt="Melike Fotoğraf 1">
+            <img src="image_2.png" alt="Melike Fotoğraf 2">
+        </div>
+
+        <div class="message">
+            Gökyüzündeki yıldızlar kadar çok<br>
+            sebeplerim var seni sevmek için.<br>
+            Her biri senin bir özelliğini, bir anını,<br>
+            bir gülüşünü temsil ediyor. Sen<br>
+            benim için sadece bir sevgili değil,<br>
+            tüm evrenimsin...
+        </div>
+        <p style="margin-top: 30px; color: var(--pink); font-size: 0.9rem;">❤️ 14 Şubat Sevgililer Günümüz Kutlu Olsun ❤️</p>
+    </div>
+
+    <script>
+        // JavaScript kodu (Aynı kalıyor)
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            if (pass === "1905") {
+                document.getElementById('login-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    document.getElementById('main-content').style.animation = 'fadeIn 2s ease forwards';
+                }, 1000);
+            } else {
+                const error = document.getElementById('errorMsg');
+                error.style.display = 'block';
+                document.getElementById('passwordInput').value = "";
+            }
+        }
+
+        function handleKey(e) {
+            if (e.key === 'Enter') checkPassword();
+        }
+    </script>
+</body>
+</html>
